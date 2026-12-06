@@ -269,3 +269,21 @@ body{
   position: relative;
   top: 1px;
 }
+
+/* ✅ CHANGED: Styles for the Clear All button */
+.clearAllBtn {
+  background-color: transparent;
+  color: var(--dark_white);
+  border: 2px solid var(--dark_white);
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 15px;
+  transition: 0.2s;
+}
+
+.clearAllBtn:hover {
+  background-color: var(--dark_white);
+  color: var(--dark_red);
+}

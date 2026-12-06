@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Big_Bros_Login_Page</title>
+  <title>Big_Bros_Student_Portal</title>
 
   <!-- All Links -->
     <link rel="stylesheet" href="./login.css">
@@ -25,11 +25,11 @@
 
   <!-- Table Section -->
   <div class="tableSection">
-    <h3>Students information</h3>
+    <h3>Students Information</h3>
 
-    <!-- Users table info -->
+    <!-- Students table info -->
     <div class="tableWrapper">
-     <table id="userTableData">
+     <table id="studentTableData">
       <thead>
         <tr>
           <th>#</th>
@@ -40,15 +40,18 @@
           <th>Action</th>
         </tr>
       </thead>
-      <!-- Table Body To Be Inserted By JavaScript -->
-       <tbody id="userTableBody">
+      <!-- ✅ CHANGED: Updated ID to studentTableBody -->
+       <tbody id="studentTableBody">
         <!-- To Be Inserted By JavaScript -->
        </tbody>
      </table>
     </div>
     <!-- End table info -->
+
+    <!-- ✅ CHANGED: Added the Clear All button -->
+    <button id="clearAllBtn" class="clearAllBtn">Clear All Students</button>
+
   </div>
   <!-- End Table Section -->
 </body>
-
 </html>

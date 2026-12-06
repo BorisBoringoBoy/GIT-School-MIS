@@ -4,7 +4,7 @@ if (userForm) {
   userForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    // ✅ CHANGED: Grab all the new inputs
+    // Grab all the new inputs
     const studentData = {
       name: document.getElementById("userName").value.trim(),
       birthDate: document.getElementById("userBirthDate").value,
@@ -23,25 +23,23 @@ if (userForm) {
       motherNumber: document.getElementById("userMotherNumber").value.trim()
     };
 
-    // Check if any field is empty (HTML required usually stops this, but it's safe)
     if (!studentData.name || !studentData.birthDate) {
       alert("Please fill in all required fields.");
       return;
     }
 
-    // Read existing users
-    const savedUsers = localStorage.getItem("users");
-    const userList = savedUsers ? JSON.parse(savedUsers) : [];
+    // ✅ CHANGED: Renamed variables to reflect "Students"
+    const savedStudents = localStorage.getItem("students");
+    const studentList = savedStudents ? JSON.parse(savedStudents) : [];
 
-    // Add new student
-    userList.push(studentData);
+    studentList.push(studentData);
 
-    // Save back to localStorage
-    localStorage.setItem("users", JSON.stringify(userList));
+    // ✅ CHANGED: Saving to the new "students" key
+    localStorage.setItem("students", JSON.stringify(studentList));
 
     alert(studentData.name + " has been registered successfully!");
     
-    userForm.reset(); // Clears the whole form easily
+    userForm.reset(); 
     window.location.href = "./UserDataDirectory.html";
   });
 }
