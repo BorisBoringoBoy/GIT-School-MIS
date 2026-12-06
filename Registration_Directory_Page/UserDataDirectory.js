@@ -1,30 +1,36 @@
-const studentTableBody = document.getElementById("userTableBody");
+const studentTableBody = document.getElementById("studentTableBody");
+const clearAllBtn = document.getElementById("clearAllBtn");
+
+function getStudents() {
+  const savedStudents = localStorage.getItem("students");
+  return savedStudents ? JSON.parse(savedStudents) : [];
+}
+
+function saveStudents(list) {
+  localStorage.setItem("students", JSON.stringify(list));
+}
 
 function renderTable() {
-  studentTableBody.innerHTML = ""; 
+  studentTableBody.innerHTML = "";
 
-  // ✅ CHANGED: Reading from the new "students" key
-  const savedStudents = localStorage.getItem("students");
-  const studentList = savedStudents ? JSON.parse(savedStudents) : [];
+  const studentList = getStudents();
 
+  // Empty state
   if (studentList.length === 0) {
     const emptyRow = document.createElement("tr");
     const emptyCell = document.createElement("td");
-    emptyCell.colSpan = 6; 
+    emptyCell.colSpan = 6;
     emptyCell.textContent = "No students found. Please register someone!";
     emptyCell.style.textAlign = "center";
     emptyCell.style.padding = "20px";
     emptyCell.style.fontStyle = "italic";
-    
     emptyRow.appendChild(emptyCell);
     studentTableBody.appendChild(emptyRow);
-    return; 
+    return;
   }
 
-  // ✅ CHANGED: Loop over studentList
   studentList.forEach(function (student, index) {
     const regNumber = String(index + 1).padStart(2, "0");
-
     const row = document.createElement("tr");
 
     const regNumberCell = document.createElement("td");
@@ -43,13 +49,16 @@ function renderTable() {
     contactCell.textContent = student.fatherNumber ?? "-";
 
     const actionCell = document.createElement("td");
-    actionCell.style.display = "flex";
-    actionCell.style.gap = "5px"; 
 
+    // ✅ FIX: flex wrapper instead of making <td> itself a flex container
+    const actionWrapper = document.createElement("div");
+    actionWrapper.classList.add("actionWrapper");
+
+    // ----- View button -----
     const viewBtn = document.createElement("button");
     viewBtn.textContent = "View";
     viewBtn.classList.add("viewBtn");
-    
+
     viewBtn.addEventListener("click", function () {
       alert(
         `STUDENT DETAILS\n` +
@@ -73,22 +82,34 @@ function renderTable() {
       );
     });
 
+    // ----- Delete button -----
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
-    deleteBtn.classList.add("deleteBtn"); 
+    deleteBtn.classList.add("deleteBtn");
 
     deleteBtn.addEventListener("click", function () {
       const confirmDelete = confirm(`Are you sure you want to delete ${student.name}?`);
-      if (confirmDelete) {
-        // ✅ CHANGED: Splicing from studentList and saving to "students"
-        studentList.splice(index, 1);
-        localStorage.setItem("students", JSON.stringify(studentList));
+      if (!confirmDelete) return;
+
+      // ✅ FIX: find by identity (name + birthDate + parent number) instead of stale index
+      const currentList = getStudents();
+      const idx = currentList.findIndex(
+        (s) =>
+          s.name === student.name &&
+          s.birthDate === student.birthDate &&
+          s.fatherNumber === student.fatherNumber
+      );
+
+      if (idx !== -1) {
+        currentList.splice(idx, 1);
+        saveStudents(currentList);
         renderTable();
       }
     });
 
-    actionCell.appendChild(viewBtn);    
-    actionCell.appendChild(deleteBtn);  
+    actionWrapper.appendChild(viewBtn);
+    actionWrapper.appendChild(deleteBtn);
+    actionCell.appendChild(actionWrapper);
 
     row.appendChild(regNumberCell);
     row.appendChild(nameCell);
@@ -103,17 +124,15 @@ function renderTable() {
 
 renderTable();
 
-// --- CLEAR ALL BUTTON LOGIC ---
-const clearAllBtn = document.getElementById("clearAllBtn");
-
-// ✅ CHANGED: Only run this if the button exists in the HTML
+// --- Clear All ---
 if (clearAllBtn) {
-  clearAllBtn.addEventListener("click", function() {
-    const confirmClear = confirm("Are you sure you want to delete ALL students? This cannot be undone.");
-    
+  clearAllBtn.addEventListener("click", function () {
+    const confirmClear = confirm(
+      "Are you sure you want to delete ALL students? This cannot be undone."
+    );
     if (confirmClear) {
-      localStorage.removeItem("students"); 
-      renderTable(); 
+      localStorage.removeItem("students");
+      renderTable();
     }
   });
 }

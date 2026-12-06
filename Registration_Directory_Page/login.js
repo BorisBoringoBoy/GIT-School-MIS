@@ -4,7 +4,7 @@ if (userForm) {
   userForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    // Grab all the new inputs
+    // Grab all inputs
     const studentData = {
       name: document.getElementById("userName").value.trim(),
       birthDate: document.getElementById("userBirthDate").value,
@@ -23,23 +23,25 @@ if (userForm) {
       motherNumber: document.getElementById("userMotherNumber").value.trim()
     };
 
-    if (!studentData.name || !studentData.birthDate) {
+    // Validate all fields (belt and suspenders — HTML `required` should catch these)
+    const missingFields = Object.entries(studentData)
+      .filter(([, value]) => !value)
+      .map(([key]) => key);
+
+    if (missingFields.length > 0) {
       alert("Please fill in all required fields.");
       return;
     }
 
-    // ✅ CHANGED: Renamed variables to reflect "Students"
     const savedStudents = localStorage.getItem("students");
     const studentList = savedStudents ? JSON.parse(savedStudents) : [];
 
     studentList.push(studentData);
-
-    // ✅ CHANGED: Saving to the new "students" key
     localStorage.setItem("students", JSON.stringify(studentList));
 
     alert(studentData.name + " has been registered successfully!");
-    
-    userForm.reset(); 
+
+    userForm.reset();
     window.location.href = "./UserDataDirectory.html";
   });
 }
